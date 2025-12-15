@@ -1,0 +1,49 @@
+@model IEnumerable<APP.Models.FavoriteMovieItem>
+
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+</div>
+
+<div class="container">
+    @if (TempData["Message"] is not null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    @if (Model is null || !Model.Any())
+    {
+        <p class="text-muted">No favorites yet.</p>
+    }
+    else
+    {
+        <table class="table table-striped table-hover">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Movie</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MovieName</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Movies" asp-action="Details" asp-route-id="@item.MovieId">Details</a>
+                            <form asp-controller="Favorites" asp-action="Remove" asp-route-movieId="@item.MovieId" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnTo" value="List" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

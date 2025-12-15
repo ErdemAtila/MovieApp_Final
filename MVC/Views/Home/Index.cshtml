@@ -1,0 +1,101 @@
+@{
+    ViewData["Title"] = "Welcome";
+    var isAdmin = User.IsInRole("Admin");
+    var isAuthenticated = User.Identity.IsAuthenticated;
+}
+
+<div class="bg-light py-5 mb-4 border-bottom">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="display-5 fw-bold mb-3">Welcome to Movie App</h1>
+                <p class="lead text-secondary mb-4">
+                    Browse movies, genres and directors. Admins can manage the catalog; users can explore.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" asp-controller="Movies" asp-action="Index">
+                        Explore Movies
+                    </a>
+                    <a class="btn btn-outline-primary btn-lg" asp-controller="Genres" asp-action="Index">
+                        View Genres
+                    </a>
+                    <a class="btn btn-outline-secondary btn-lg" asp-controller="Directors" asp-action="Index">
+                        View Directors
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-5 text-center">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Get Started</h5>
+                        @if (!isAuthenticated)
+                        {
+                            <p class="text-secondary mb-4">Log in or create an account to save your preferences.</p>
+                            <div class="d-flex flex-column gap-2">
+                                <a class="btn btn-primary" asp-controller="Users" asp-action="Login">Login</a>
+                                <a class="btn btn-outline-primary" asp-controller="Users" asp-action="RegisterUser">Register as User</a>
+                                <a class="btn btn-outline-secondary" asp-controller="Users" asp-action="RegisterAdmin">Register as Admin</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-secondary mb-4">Signed in as <strong>@User.Identity.Name</strong></p>
+                            <div class="d-flex flex-column gap-2">
+                                <a class="btn btn-primary" asp-controller="Users" asp-action="Details"
+                                   asp-route-id="@User.Claims.SingleOrDefault(c => c.Type == "Id")?.Value">My Profile</a>
+                                <a class="btn btn-outline-danger" asp-controller="Users" asp-action="Logout">Logout</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Movies</h5>
+                    <p class="card-text text-secondary">Browse the catalog and see details.</p>
+                    <a class="btn btn-sm btn-primary" asp-controller="Movies" asp-action="Index">Open Movies</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Genres</h5>
+                    <p class="card-text text-secondary">Explore by genre to find what you like.</p>
+                    <a class="btn btn-sm btn-primary" asp-controller="Genres" asp-action="Index">Open Genres</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Directors</h5>
+                    <p class="card-text text-secondary">See director filmography at a glance.</p>
+                    <a class="btn btn-sm btn-primary" asp-controller="Directors" asp-action="Index">Open Directors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (isAdmin)
+    {
+        <div class="mt-5">
+            <h4 class="mb-3">Admin shortcuts</h4>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary" asp-controller="Movies" asp-action="Create">Add Movie</a>
+                <a class="btn btn-outline-primary" asp-controller="Genres" asp-action="Create">Add Genre</a>
+                <a class="btn btn-outline-primary" asp-controller="Directors" asp-action="Create">Add Director</a>
+                <a class="btn btn-outline-secondary" asp-controller="Users" asp-action="Index">Manage Users</a>
+                <a class="btn btn-outline-secondary" asp-controller="Groups" asp-action="Index">Groups</a>
+                <a class="btn btn-outline-secondary" asp-controller="Roles" asp-action="Index">Roles</a>
+            </div>
+        </div>
+    }
+</div>
