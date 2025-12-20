@@ -41,8 +41,11 @@
                         {
                             <p class="text-secondary mb-4">Signed in as <strong>@User.Identity.Name</strong></p>
                             <div class="d-flex flex-column gap-2">
-                                <a class="btn btn-primary" asp-controller="Users" asp-action="Details"
-                                   asp-route-id="@User.Claims.SingleOrDefault(c => c.Type == "Id")?.Value">My Profile</a>
+                                @if (isAdmin)
+                                {
+                                    <a class="btn btn-primary" asp-controller="Users" asp-action="Details"
+                                       asp-route-id="@User.Claims.SingleOrDefault(c => c.Type == "Id")?.Value">My Profile</a>
+                                }
                                 <a class="btn btn-outline-danger" asp-controller="Users" asp-action="Logout">Logout</a>
                             </div>
                         }

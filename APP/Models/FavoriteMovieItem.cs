@@ -7,3 +7,6 @@ namespace APP.Models
         public string MovieName { get; set; }
     }
 }
+
+
+

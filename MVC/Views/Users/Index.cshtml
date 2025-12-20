@@ -63,7 +63,7 @@
                             @Html.DisplayFor(modelItem => item.GroupName)
                         </td>
                         <td>
-                            @Html.DisplayFor(modelItem => item.IsActive)
+                            @(item.IsActive ? "Yes" : "No")
                         </td>
                         <td class="text-end w-25">
                             <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
